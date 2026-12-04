@@ -1,0 +1,4 @@
+# 由 package.sh 產生的安裝包
+sharp-print.zip
+bin/
+.DS_Store

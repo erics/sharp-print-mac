@@ -1,0 +1,16 @@
+# 用 SHARP 列印 設定檔
+# 安裝後位於 ~/Library/Application Support/SharpPrint/config，修改後立即生效。
+# PRINTER_HOST 與 PJL_USERNAME 必須填寫，未填時列印會停止並提示。
+
+# 影印機 IP 與連接埠（與 Windows「標準 TCP/IP 連接埠」相同）
+# 例：PRINTER_HOST="192.0.2.10"
+PRINTER_HOST=""
+PRINTER_PORT="9100"
+
+# 送給影印機的使用者名稱。影印機會丟掉沒有使用者名稱的工作，
+# 請填入 Windows 的 SHARP 驅動送出的使用者名稱（已確認可以列印的值）。
+# 例：PJL_USERNAME="your-name"
+PJL_USERNAME=""
+
+# 紙張：a4 = 一律縮放到 A4；auto = 保留原文件尺寸（例如 A3）
+PAPER="a4"
