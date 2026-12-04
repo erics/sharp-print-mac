@@ -3,7 +3,8 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-# 只打包使用者需要的檔案（白名單），開發用的腳本與文件不會被帶進去
+# 只打包使用者需要的檔案（白名單），開發用的腳本與文件不會被帶進去。
+# build-gs.sh 是 bin/gs 的建置腳本，依 AGPL 屬於對應原始碼的一部分，要一起散布。
 FILES=(
   README.md
   LICENSE
@@ -15,8 +16,11 @@ FILES=(
   "用 SHARP 列印.workflow"
   pdf-service
   bin/gs
+  bin/COPYING-ghostscript.txt
   bin/LICENSE-ghostscript.txt
+  bin/THIRD-PARTY-NOTICES-ghostscript.txt
   bin/SOURCE-ghostscript.txt
+  build-gs.sh
 )
 
 [ -x bin/gs ] || { echo "缺少 bin/gs，請先執行 ./build-gs.sh"; exit 1; }

@@ -63,7 +63,9 @@ rm -rf "$SUPPORT_DIR/bin"
 mkdir -p "$SUPPORT_DIR/bin"
 if [ "$CHOICE" = bundled ]; then
   install -m 755 bin/gs "$SUPPORT_DIR/bin/gs"
-  install -m 644 bin/LICENSE-ghostscript.txt bin/SOURCE-ghostscript.txt "$SUPPORT_DIR/bin/"
+  # 內附的 Ghostscript 採 AGPL，授權全文、第三方聲明與原始碼說明要跟執行檔放在一起
+  install -m 644 bin/COPYING-ghostscript.txt bin/LICENSE-ghostscript.txt \
+    bin/THIRD-PARTY-NOTICES-ghostscript.txt bin/SOURCE-ghostscript.txt "$SUPPORT_DIR/bin/"
   # 從網路或通訊軟體下載的檔案會被加上隔離屬性，未簽署的程式會被 macOS 擋下
   xattr -dr com.apple.quarantine "$SUPPORT_DIR/bin" 2>/dev/null || true
   echo -n "使用內附的 Ghostscript "
