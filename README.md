@@ -2,6 +2,8 @@
 
 > **English summary**
 > sharp-print-mac lets a Mac print to SHARP copiers that have no PostScript expansion kit (tested on the SHARP MX-2651). Such copiers silently drop the PostScript, PDF and URF jobs that macOS sends. This tool converts documents to PCL6 (PCL XL) with Ghostscript, adds the same PJL job header that the SHARP Windows driver sends (user name, copies, duplex, color mode), and sends the job straight to the copier's raw port 9100. It adds a "用 SHARP 列印" (Print with SHARP) item to the PDF menu of every print dialog and a Finder Quick Action. Requires macOS 11 or later (Apple silicon or Intel). The UI and documentation are in Traditional Chinese.
+>
+> Unofficial community tool; not affiliated with or endorsed by Sharp Corporation. SHARP is a trademark of Sharp Corporation.
 
 讓 Mac 能列印到沒有 PostScript 擴充套件的 SHARP 影印機（以 SHARP MX-2651 實測）。
 
@@ -202,8 +204,26 @@ Word、Excel、PowerPoint 檔請用「使用方式一」，或先存成 PDF 再�
 
 ## 授權
 
-本專案採 [MIT 授權](LICENSE)。
+### 本專案：MIT
 
-Ghostscript **不包含在本 repo 中**：它採 AGPL 授權，由 `build-gs.sh` 從 Artifex 官方另外下載原始碼並編譯。Releases 的安裝包內附編譯好的 Ghostscript，授權全文與原始碼來源見安裝包裡的 `bin/LICENSE-ghostscript.txt`、`bin/SOURCE-ghostscript.txt`。主程式以獨立程序呼叫 Ghostscript。
+本 repo 的腳本、工作流程設定與文件採 [MIT 授權](LICENSE)。
 
-本專案與 SHARP（夏普）無關，是非官方工具。
+### 內附的 Ghostscript（`bin/gs`）：GNU AGPL-3.0-or-later
+
+Ghostscript **不包含在本 repo 中**。Releases 的安裝包 `sharp-print.zip` 內附由 [`build-gs.sh`](build-gs.sh) 從 Artifex 官方原始碼編譯的 Ghostscript（`bin/gs`），它採 **GNU AGPL-3.0-or-later** 授權，不適用本專案的 MIT 授權；再散布含 `bin/gs` 的套件時，須遵守 AGPL-3.0 的條款。主程式以獨立程序呼叫 Ghostscript。
+
+安裝包內與 `bin/gs` 一起附上（選用內附 Ghostscript 安裝時，也會複製到 `~/Library/Application Support/SharpPrint/bin/`）：
+
+| 檔案 | 內容 |
+|---|---|
+| `bin/COPYING-ghostscript.txt` | GNU AGPL-3.0 授權全文（Ghostscript 原始碼的 `doc/COPYING`） |
+| `bin/LICENSE-ghostscript.txt` | Ghostscript 授權說明（原始碼的 `LICENSE`，含字型與 CMap 說明） |
+| `bin/THIRD-PARTY-NOTICES-ghostscript.txt` | 靜態編入 `bin/gs` 的第三方程式庫（FreeType、IJG libjpeg、OpenJPEG、LittleCMS2、libpng、zlib、libtiff、Brotli 等）的授權與版權聲明 |
+| `bin/SOURCE-ghostscript.txt` | 對應原始碼的下載網址、SHA-256 與建置方式 |
+| `build-gs.sh` | 編譯 `bin/gs` 的腳本 |
+
+**原始碼取得方式**：Ghostscript 原始碼未經修改，使用 Artifex 官方 tarball（網址與 SHA-256 見 `bin/SOURCE-ghostscript.txt`），各版本的 GitHub Release 也會附上或連到對應的原始碼。用 `./build-gs.sh` 即可重現 `bin/gs`。
+
+### 商標
+
+本專案與 SHARP（夏普）無關，是非官方工具，未經 Sharp Corporation 認可。SHARP 為 Sharp Corporation 的商標；其他產品名稱為各自所有者的商標。
