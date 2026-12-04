@@ -36,6 +36,9 @@ for f in "${FILES[@]}"; do
   ditto "$f" "$STAGE/$f"
 done
 
+# ditto 會連同資料夾裡的 .DS_Store 一起複製，打包前先清掉
+find "$STAGE" -name .DS_Store -delete
+
 rm -f sharp-print.zip
 ditto -c -k --norsrc --keepParent "$STAGE" sharp-print.zip
 echo "完成：$PWD/sharp-print.zip（$(du -h sharp-print.zip | cut -f1)）"
